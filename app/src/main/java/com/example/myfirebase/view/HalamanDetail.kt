@@ -1,10 +1,12 @@
 package com.example.myfirebase.view
 
+import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -28,7 +30,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -46,9 +50,14 @@ import kotlinx.coroutines.launch
 fun DetailSiswaScreen(
     navigateToEditItem: (Int) -> Unit,
     navigateBack: () -> Unit,
+    onDeleted: () -> Unit = navigateBack,
     modifier: Modifier = Modifier,
     viewModel: DetailViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    val coroutineScope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val pesanGagal = stringResource(R.string.gagal_hapus)
+
     Scaffold(
         topBar = {
             SiswaTopAppBar(
@@ -59,40 +68,59 @@ fun DetailSiswaScreen(
         },
         floatingActionButton = {
             val uiState = viewModel.statusUIDetail
-            FloatingActionButton(
-                onClick = {
-                    when(uiState){
-                        is StatusUIDetail.Success->
-                            navigateToEditItem(uiState.satusiswa!!.id.toInt()) else->{}
-                    }
-                },
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Edit,
-                    contentDescription = stringResource(R.string.update),
-                )
+            if (uiState is StatusUIDetail.Success && uiState.satusiswa != null) {
+                FloatingActionButton(
+                    onClick = {
+                        navigateToEditItem(uiState.satusiswa.id.toInt())
+                    },
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = stringResource(R.string.update),
+                    )
+                }
             }
         }, modifier = modifier
     ) { innerPadding ->
-        val coroutineScope = rememberCoroutineScope()
-        BodyDetailDataSiswa(
-            statusUIDetail = viewModel.statusUIDetail,
-            onDelete = { coroutineScope.launch {
-                viewModel.hapusSatuSiswa()
-                navigateBack()
-            }},
-            modifier = Modifier
-                .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-        )
+        val bodyModifier = Modifier
+            .padding(innerPadding)
+            .fillMaxSize()
+
+        when (val uiState = viewModel.statusUIDetail) {
+            is StatusUIDetail.Loading -> Column(
+                modifier = bodyModifier,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) { LoadingScreen() }
+
+            is StatusUIDetail.Error -> ErrorScreen(
+                retryAction = viewModel::getSatuSiswa,
+                modifier = bodyModifier
+            )
+
+            is StatusUIDetail.Success -> {
+                BodyDetailDataSiswa(
+                    siswa = uiState.satusiswa,
+                    onDelete = {
+                        coroutineScope.launch {
+                            if (viewModel.hapusSatuSiswa()) {
+                                onDeleted()
+                            } else {
+                                Toast.makeText(context, pesanGagal, Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    },
+                    modifier = bodyModifier.verticalScroll(rememberScrollState())
+                )
+            }
+        }
     }
 }
 
 @Composable
 private fun BodyDetailDataSiswa(
-    statusUIDetail: StatusUIDetail,
+    siswa: Siswa?,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -101,13 +129,12 @@ private fun BodyDetailDataSiswa(
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
     ) {
         var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
-        when(statusUIDetail){
-            is StatusUIDetail.Success -> DetailDataSiswa(
-                siswa = statusUIDetail.satusiswa,
-                modifier = Modifier.fillMaxWidth()
-            )
-            else -> {}
-        }
+
+        DetailDataSiswa(
+            siswa = siswa,
+            modifier = Modifier.fillMaxWidth()
+        )
+
         OutlinedButton(
             onClick = { deleteConfirmationRequired = true },
             shape = MaterialTheme.shapes.small,
@@ -115,6 +142,7 @@ private fun BodyDetailDataSiswa(
         ) {
             Text(stringResource(R.string.delete))
         }
+
         if (deleteConfirmationRequired) {
             DeleteConfirmationDialog(
                 onDeleteConfirm = {
@@ -146,7 +174,7 @@ fun DetailDataSiswa(
         ) {
             BarisDetailData(
                 labelResID = R.string.nama1,
-                itemDetail = siswa!!.nama,
+                itemDetail = siswa?.nama ?: "",
                 modifier = Modifier.padding(
                     horizontal = dimensionResource(
                         id = R.dimen.padding_medium
@@ -155,7 +183,7 @@ fun DetailDataSiswa(
             )
             BarisDetailData(
                 labelResID = R.string.alamat1,
-                itemDetail = siswa.alamat,
+                itemDetail = siswa?.alamat ?: "",
                 modifier = Modifier.padding(
                     horizontal = dimensionResource(
                         id = R.dimen.padding_medium
@@ -164,7 +192,7 @@ fun DetailDataSiswa(
             )
             BarisDetailData(
                 labelResID = R.string.telpon1,
-                itemDetail = siswa.telpon,
+                itemDetail = siswa?.telpon ?: "",
                 modifier = Modifier.padding(
                     horizontal = dimensionResource(
                         id = R.dimen.padding_medium

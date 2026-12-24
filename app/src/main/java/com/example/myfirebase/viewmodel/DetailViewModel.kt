@@ -48,12 +48,14 @@ class DetailViewModel(savedStateHandle: SavedStateHandle,private val repositoryS
         }
     }
 
-    suspend fun hapusSatuSiswa() {
-        try {
+    suspend fun hapusSatuSiswa(): Boolean {
+        return try {
             repositorySiswa.hapusSatuSiswa(idSiswa)
             println("Sukses Hapus Data: $idSiswa")
+            true
         } catch (e: Exception) {
             println("Gagal Hapus Data: ${e.message}")
+            false
         }
     }
 }
