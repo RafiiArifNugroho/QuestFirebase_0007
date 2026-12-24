@@ -1,5 +1,6 @@
 package com.example.myfirebase.view
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,10 +18,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import android.widget.Toast
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -33,6 +33,9 @@ import com.example.myfirebase.viewmodel.EntryViewModel
 import com.example.myfirebase.viewmodel.PenyediaViewModel
 import kotlinx.coroutines.launch
 
+/**
+ * Halaman entri formulir untuk pendaftaran data siswa baru.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EntrySiswaScreen(
@@ -75,6 +78,9 @@ fun EntrySiswaScreen(
     }
 }
 
+/**
+ * Konten bodi formulir entri siswa yang menyatukan form dan tombol submit.
+ */
 @Composable
 fun EntrySiswaBody(
     uiStateSiswa: UIStateSiswa,
@@ -102,6 +108,9 @@ fun EntrySiswaBody(
     }
 }
 
+/**
+ * Komponen bidang-bidang input teks (Nama, Alamat, Telpon) untuk data siswa.
+ */
 @Composable
 fun FormTambahSiswa(
     detailSiswa: DetailSiswa,
