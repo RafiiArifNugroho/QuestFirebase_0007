@@ -1,3 +1,5 @@
+@file:OptIn(InternalSerializationApi::class)
+
 package com.example.myfirebase.viewmodel
 
 import androidx.compose.runtime.getValue
@@ -9,59 +11,49 @@ import androidx.lifecycle.viewModelScope
 import com.example.myfirebase.modeldata.Siswa
 import com.example.myfirebase.repositori.RepositorySiswa
 import com.example.myfirebase.view.route.DestinasiDetail
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.serialization.InternalSerializationApi
+import java.io.IOException
 
 sealed interface StatusUIDetail {
-    data class Success(val satusiswa: Siswa) : StatusUIDetail
+    data class Success(val satusiswa: Siswa?) : StatusUIDetail
     object Error : StatusUIDetail
     object Loading : StatusUIDetail
 }
 
-class DetailViewModel(
-    savedStateHandle: SavedStateHandle,
-    private val repositorySiswa: RepositorySiswa
-) : ViewModel() {
+class DetailViewModel(savedStateHandle: SavedStateHandle,private val repositorySiswa: RepositorySiswa):ViewModel() {
 
-    private val idSiswa: Long? =
-        savedStateHandle.get<String>(DestinasiDetail.itemIdArg)?.toLongOrNull()
-
-    var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
+    private val idSiswa: Long =
+        savedStateHandle.get<String>(DestinasiDetail.itemIdArg)?.toLong()
+            ?: error("idSiswa tidak ditemukan di SavedStateHandle")
+    var statusUIDetail:StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
         private set
 
     init {
         getSatuSiswa()
     }
 
-    fun getSatuSiswa() {
+    fun getSatuSiswa(){
         viewModelScope.launch {
             statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = try {
-                val siswa = idSiswa?.let { repositorySiswa.getSatuSiswa(it) }
-                if (siswa != null) StatusUIDetail.Success(siswa) else StatusUIDetail.Error
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
+                StatusUIDetail.Success(satusiswa = repositorySiswa.getSatuSiswa(idSiswa) )
+            }
+            catch (e: IOException){
+                StatusUIDetail.Error
+            }
+            catch (e: Exception){
                 StatusUIDetail.Error
             }
         }
     }
 
-    /* Fungsi untuk menghapus data siswa. Mengembalikan true kalau berhasil */
-    private var sedangMenghapus = false
-
-    suspend fun hapusSatuSiswa(): Boolean {
-        if (sedangMenghapus || idSiswa == null) return false
-        sedangMenghapus = true
-        return try {
+    suspend fun hapusSatuSiswa() {
+        try {
             repositorySiswa.hapusSatuSiswa(idSiswa)
-            true
-        } catch (e: CancellationException) {
-            throw e
+            println("Sukses Hapus Data: $idSiswa")
         } catch (e: Exception) {
-            false
-        } finally {
-            sedangMenghapus = false
+            println("Gagal Hapus Data: ${e.message}")
         }
     }
 }

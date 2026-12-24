@@ -11,38 +11,20 @@ import com.example.myfirebase.modeldata.UIStateSiswa
 import com.example.myfirebase.modeldata.toDataSiswa
 import com.example.myfirebase.modeldata.toUiStateSiswa
 import com.example.myfirebase.repositori.RepositorySiswa
-import com.example.myfirebase.view.route.DestinasiEdit
-import kotlinx.coroutines.CancellationException
+import com.example.myfirebase.view.route.DestinasiDetail
 import kotlinx.coroutines.launch
 
-class EditViewModel(
-    savedStateHandle: SavedStateHandle,
-    private val repositorySiswa: RepositorySiswa
-) : ViewModel() {
-
+class EditViewModel(savedStateHandle: SavedStateHandle,private val repositorySiswa: RepositorySiswa): ViewModel() {
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
 
-    private val idSiswa: Long? =
-        savedStateHandle.get<String>(DestinasiEdit.itemIdArg)?.toLongOrNull()
-
+    private val idSiswa: Long =
+        savedStateHandle.get<String>(DestinasiDetail.itemIdArg)?.toLong()
+            ?: error("idSiswa tidak ditemukan di SavedStateHandle")
     init {
-        if (idSiswa != null) viewModelScope.launch {
-            val siswa = try {
-                repositorySiswa.getSatuSiswa(idSiswa)
-            } catch (e: Exception) {
-                null
-            }
-            if (siswa != null) {
-                uiStateSiswa = siswa.toUiStateSiswa(true)
-            }
-        }
-    }
-
-    /* Fungsi untuk memvalidasi input */
-    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
-        return with(uiState) {
-            nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
+        viewModelScope.launch {
+            uiStateSiswa = repositorySiswa.getSatuSiswa(idSiswa)!!
+                .toUiStateSiswa(true)
         }
     }
 
@@ -50,25 +32,19 @@ class EditViewModel(
         uiStateSiswa =
             UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput(detailSiswa))
     }
-
-    /* Fungsi untuk menyimpan perubahan data. Mengembalikan true kalau berhasil */
-    private var sedangMenyimpan = false
-
-    suspend fun editSatuSiswa(): Boolean {
-        // Cegah penyimpanan dobel kalau tombol ditekan berkali-kali
-        if (sedangMenyimpan || idSiswa == null || !validasiInput()) return false
-        sedangMenyimpan = true
-        uiStateSiswa = uiStateSiswa.copy(isEntryValid = false)
-        return try {
-            repositorySiswa.editSatuSiswa(idSiswa, uiStateSiswa.detailSiswa.toDataSiswa())
-            true
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            uiStateSiswa = uiStateSiswa.copy(isEntryValid = true)
-            false
-        } finally {
-            sedangMenyimpan = false
+    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa ): Boolean {
+        return with(uiState) {
+            nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
+        }
+    }
+    suspend fun editSatuSiswa(){
+        if (validasiInput(uiStateSiswa.detailSiswa)){
+            try {
+                repositorySiswa.editSatuSiswa(idSiswa,uiStateSiswa.detailSiswa.toDataSiswa())
+                println("Update Sukses: $idSiswa")
+            } catch (e: Exception) {
+                println("Update Error: ${e.message}")
+            }
         }
     }
 }
