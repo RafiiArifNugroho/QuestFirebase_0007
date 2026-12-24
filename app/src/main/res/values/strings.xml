@@ -11,6 +11,9 @@
     <string name="nama">Nama</string>
     <string name="alamat">Alamat</string>
     <string name="telpon">Telpon</string>
+    <string name="nama1">Nama</string>
+    <string name="alamat1">Alamat</string>
+    <string name="telpon1">Telpon</string>
     <string name="required_field">*Wajib diisi</string>
     <string name="update">Simpan Perubahan</string>
     <string name="delete">Hapus</string>
