@@ -45,6 +45,9 @@ import com.example.myfirebase.viewmodel.PenyediaViewModel
 import com.example.myfirebase.viewmodel.StatusUIDetail
 import kotlinx.coroutines.launch
 
+/**
+ * Halaman detail untuk rincian data siswa tertentu.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailSiswaScreen(
@@ -118,6 +121,9 @@ fun DetailSiswaScreen(
     }
 }
 
+/**
+ * Konten bodi rincian data siswa dan tombol hapus data.
+ */
 @Composable
 private fun BodyDetailDataSiswa(
     siswa: Siswa?,
@@ -156,6 +162,9 @@ private fun BodyDetailDataSiswa(
     }
 }
 
+/**
+ * Kartu rincian informasi data siswa.
+ */
 @Composable
 fun DetailDataSiswa(
     siswa: Siswa?, modifier: Modifier = Modifier
@@ -203,6 +212,9 @@ fun DetailDataSiswa(
     }
 }
 
+/**
+ * Komponen baris label dan nilai detail siswa.
+ */
 @Composable
 private fun BarisDetailData(
     @StringRes labelResID: Int, itemDetail: String, modifier: Modifier = Modifier
@@ -214,6 +226,9 @@ private fun BarisDetailData(
     }
 }
 
+/**
+ * Dialog konfirmasi penghapusan data siswa.
+ */
 @Composable
 private fun DeleteConfirmationDialog(
     onDeleteConfirm: () -> Unit,
