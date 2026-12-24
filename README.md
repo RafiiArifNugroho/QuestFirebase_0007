@@ -1,19 +1,33 @@
-## 1. Halaman Home
-<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/6da502b0-1196-4d06-8c9d-c42eb4b45d5a" />
+# QuestFirebase - Aplikasi Manajemen Data Siswa (Android Firebase Firestore)
 
-## 2. Tambah Siswa
-<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/2a3cb068-1501-47c4-8f79-897daf5e0cb1" />
+Aplikasi Android native berbasis **Jetpack Compose** dan **Firebase Firestore** untuk pengelolaan data siswa secara real-time. Aplikasi ini dibangun dengan prinsip arsitektur modern Android (Clean Architecture, MVVM, Dependency Injection Container, serta Material 3).
 
-## 3. Halaman Detail dan Home ke 2
-<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/5465cba0-2c16-4340-8fcb-bf7630aea41b" />
+---
 
-<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/55785b5c-ea67-4670-8c5b-1242084c61c1" />
+## 🚀 Fitur Utama
+1. **Daftar Siswa (Home Screen)**: Menampilkan seluruh data siswa yang tersimpan di Cloud Firestore secara responsif.
+2. **Entri Data Siswa (Entry Screen)**: Formulir penambahan data siswa baru lengkap dengan validasi input.
+3. **Detail Siswa (Detail Screen)**: Menampilkan rincian data siswa (Nama, Alamat, Nomor Telepon).
+4. **Edit Siswa (Edit Screen)**: Memperbarui informasi data siswa yang sudah ada.
+5. **Hapus Data (Delete Feature)**: Menghapus data siswa dari Cloud Firestore dengan dialog konfirmasi keamanan.
 
-## 4. Halaman Edit
-<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/0bddc7a7-b951-4cfe-88f4-0d9f4e1ef8d0" />
+---
 
-## 5. Halaman Hapus
-<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/30255794-9fbb-4697-bbdb-67000deed153" />
+## 🛠️ Teknologi & Pustaka
+- **Bahasa**: Kotlin
+- **UI Framework**: Jetpack Compose (Material 3)
+- **Database Backend**: Google Firebase Firestore
+- **Arsitektur**: MVVM (Model-View-ViewModel) + Repository Pattern
+- **Navigasi**: Jetpack Navigation Compose
+- **Asinkronus**: Kotlin Coroutines & Flow
 
-## 6. Halaman Home ke 3
-<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/286ac4e3-791a-41a3-9c16-2f296435beef" />
+---
+
+## 📌 Cara Menginstal & Menjalankan Proyek
+1. Clone repositori ini:
+   ```bash
+   git clone https://github.com/RafiiArifNugroho/QuestFirebase_0007.git
+   ```
+2. Buka proyek di **Android Studio**.
+3. Pastikan berkas `google-services.json` sudah berada di direktori modul `/app`.
+4. Jalankan aplikasi pada Emulator atau Perangkat fisik Android (Min SDK 24+).
