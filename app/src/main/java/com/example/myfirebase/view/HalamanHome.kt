@@ -41,6 +41,9 @@ import com.example.myfirebase.viewmodel.HomeViewModel
 import com.example.myfirebase.viewmodel.PenyediaViewModel
 import com.example.myfirebase.viewmodel.StatusUiSiswa
 
+/**
+ * Halaman utama (Home) yang menampilkan daftar data siswa dari Firebase Firestore.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
@@ -85,6 +88,10 @@ fun HomeScreen(
         )
     }
 }
+
+/**
+ * Konten utama Halaman Home berdasarkan status UI (Loading, Success, Error).
+ */
 @Composable
 fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
@@ -109,6 +116,10 @@ fun HomeBody(
         }
     }
 }
+
+/**
+ * Tampilan saat data sedang diunduh/dimuat.
+ */
 @Composable
 fun LoadingScreen(modifier: Modifier = Modifier) {
     Image(
@@ -118,6 +129,9 @@ fun LoadingScreen(modifier: Modifier = Modifier) {
     )
 }
 
+/**
+ * Tampilan saat terjadi kegagalan pemuatan data.
+ */
 @Composable
 fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
     Column(
@@ -131,6 +145,10 @@ fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
 }
+
+/**
+ * Komponen daftar siswa menggunakan LazyColumn.
+ */
 @Composable
 fun DaftarSiswa(
     itemSiswa: List<Siswa>,
@@ -151,6 +169,9 @@ fun DaftarSiswa(
     }
 }
 
+/**
+ * Kartu baris data individu siswa.
+ */
 @Composable
 fun ItemSiswa(
     siswa: Siswa,
