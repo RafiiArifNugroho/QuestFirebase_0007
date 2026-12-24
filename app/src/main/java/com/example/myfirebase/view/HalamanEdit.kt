@@ -13,6 +13,9 @@ import com.example.myfirebase.viewmodel.EditViewModel
 import com.example.myfirebase.viewmodel.PenyediaViewModel
 import kotlinx.coroutines.launch
 
+/**
+ * Halaman untuk mengubah dan memicu pembaruan data siswa.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditSiswaScreen(
