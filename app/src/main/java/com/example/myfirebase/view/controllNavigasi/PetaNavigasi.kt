@@ -17,16 +17,25 @@ import com.example.myfirebase.view.route.DestinasiEdit
 import com.example.myfirebase.view.route.DestinasiEntry
 import com.example.myfirebase.view.route.DestinasiHome
 
+/**
+ * Komposable utama kontainer aplikasi yang memfasilitasi pengendali navigasi.
+ */
 @Composable
-fun DataSiswaApp(navController: NavHostController = rememberNavController(), modifier: Modifier = Modifier){
+fun DataSiswaApp(
+    navController: NavHostController = rememberNavController(),
+    modifier: Modifier = Modifier
+) {
     HostNavigasi(navController = navController, modifier = modifier)
 }
 
+/**
+ * Pengatur peta alur navigasi (NavHost) aplikasi antar layar.
+ */
 @Composable
 fun HostNavigasi(
     navController: NavHostController,
     modifier: Modifier = Modifier
-){
+) {
     val kembaliKeHome: () -> Unit = {
         navController.navigate(DestinasiHome.route) {
             popUpTo(DestinasiHome.route) { inclusive = true }
