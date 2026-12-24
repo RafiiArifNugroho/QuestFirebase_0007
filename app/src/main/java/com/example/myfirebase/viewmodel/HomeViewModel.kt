@@ -10,11 +10,18 @@ import com.example.myfirebase.repositori.RepositorySiswa
 import kotlinx.coroutines.launch
 import java.io.IOException
 
+/**
+ * State UI untuk halaman utama (Home) yang menampilkan daftar siswa.
+ */
 sealed interface StatusUiSiswa {
     data class Success(val siswa: List<Siswa> = listOf()) : StatusUiSiswa
     object Error : StatusUiSiswa
     object Loading : StatusUiSiswa
 }
+
+/**
+ * ViewModel untuk mengelola state dan pemuatan data siswa pada Halaman Utama.
+ */
 class HomeViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel() {
     var statusUiSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
@@ -23,6 +30,9 @@ class HomeViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel() 
         loadSiswa()
     }
 
+    /**
+     * Memuat ulang daftar siswa dari repositori.
+     */
     fun loadSiswa() {
         viewModelScope.launch {
             statusUiSiswa = StatusUiSiswa.Loading
@@ -30,11 +40,9 @@ class HomeViewModel(private val repositorySiswa: RepositorySiswa) : ViewModel() 
                 StatusUiSiswa.Success(repositorySiswa.getDataSiswa())
             } catch (e: IOException) {
                 StatusUiSiswa.Error
-            }
-            catch (e: Exception) {
+            } catch (e: Exception) {
                 StatusUiSiswa.Error
             }
         }
     }
-
 }
