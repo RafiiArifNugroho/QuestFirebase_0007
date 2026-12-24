@@ -14,7 +14,11 @@ interface RepositorySiswa {
 }
 class FirebaseRepositorySiswa : RepositorySiswa {
     private val db = FirebaseFirestore.getInstance()
-    private val collection = db.collection("siswa")
+    private val collection = db.collection(NAMA_KOLEKSI)
+
+    companion object {
+        private const val NAMA_KOLEKSI = "siswa"
+    }
 
     private fun DocumentSnapshot.toSiswa(): Siswa = Siswa(
         id = (get("id") as? Number)?.toLong() ?: id.hashCode().toLong(),
