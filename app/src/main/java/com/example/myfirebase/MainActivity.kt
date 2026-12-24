@@ -11,6 +11,9 @@ import androidx.compose.ui.Modifier
 import com.example.myfirebase.ui.theme.MyFirebaseTheme
 import com.example.myfirebase.view.controllNavigasi.DataSiswaApp
 
+/**
+ * Aktivitas utama (MainActivity) yang menjadi titik masuk aplikasi Android.
+ */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
