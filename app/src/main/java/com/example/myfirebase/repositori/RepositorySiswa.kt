@@ -5,13 +5,26 @@ import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 
+/**
+ * Antarmuka repositori untuk mengelola operasi CRUD data siswa.
+ */
 interface RepositorySiswa {
+    /** Mengambil seluruh daftar data siswa */
     suspend fun getDataSiswa(): List<Siswa>
+
+    /** Menambahkan data siswa baru ke penyimpanan */
     suspend fun postDataSiswa(siswa: Siswa)
+
+    /** Mengambil satu data siswa berdasarkan ID */
     suspend fun getSatuSiswa(id: Long): Siswa?
+
+    /** Memperbarui data siswa berdasarkan ID */
     suspend fun editSatuSiswa(id: Long, siswa: Siswa)
+
+    /** Menghapus data siswa berdasarkan ID */
     suspend fun hapusSatuSiswa(id: Long)
 }
+
 class FirebaseRepositorySiswa : RepositorySiswa {
     private val db = FirebaseFirestore.getInstance()
     private val collection = db.collection(NAMA_KOLEKSI)
